@@ -1,0 +1,12 @@
+[project]
+name = "aplicacao"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "kagglehub>=1.0.1",
+    "mlxtend>=0.24.0",
+    "pandas>=3.0.2",
+    "prefixspan>=0.5.2",
+]
