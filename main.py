@@ -157,6 +157,7 @@ def main():
     errors["datetime"]   = pd.to_datetime(errors["datetime"])
     failures["datetime"] = pd.to_datetime(failures["datetime"])
 
+
     # -----------------------------------------------------------------------
     # 2. VISÃO GERAL DOS DADOS
     # -----------------------------------------------------------------------
@@ -181,6 +182,7 @@ def main():
     print(f"  Máquinas sem falha (ctrl): "
           f"{errors['machineID'].nunique() - failures['machineID'].nunique()}")
 
+
     # -----------------------------------------------------------------------
     # 3. ALINHAMENTO 1 — JANELA TEMPORAL
     #    Em vez do histórico anual inteiro, cada sequência representa apenas
@@ -202,6 +204,7 @@ def main():
 
     print(f"\n  Grupo controle: {len(control_seqs)} janelas de máquinas saudáveis")
 
+
     # -----------------------------------------------------------------------
     # 4. ALINHAMENTO 2 — PREFIXSPAN POR TIPO DE FALHA
     #    Mineramos padrões separadamente para cada componente e comparamos
@@ -221,6 +224,11 @@ def main():
     # Resultado por componente
     for comp in sorted(pre_failure_seqs.keys()):
         seqs = pre_failure_seqs[comp]
+
+        print(f"\n --- EXIBINDO AS 10 PRIMEIRAS SEQUÊNCIAS DE {comp.upper()} ---")
+        for i in range(min(10, len(seqs))):
+            print(f" Sequência {i+1}: {seqs[i]}")
+
         useful, min_sup, total = run_prefixspan(seqs, min_support_pct=MIN_SUPPORT_PCT)
 
         print(f"\n  ┌─ {comp.upper()}  "
@@ -248,6 +256,7 @@ def main():
         pct = freq / ctrl_total * 100
         print(f"  │  {freq:>3}/{ctrl_total} ({pct:>4.0f}%)  {' → '.join(pattern)}")
     print("  └" + "─" * 52)
+
 
     # -----------------------------------------------------------------------
     # 5. RESUMO FINAL
